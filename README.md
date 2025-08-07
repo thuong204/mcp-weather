@@ -15,8 +15,11 @@ Weather MCP Tool là một ứng dụng NestJS cung cấp thông tin thời ti�
 - 📊 **Thông tin chi tiết**: Nhiệt độ, độ ẩm, tốc độ gió, nhiệt độ cảm giác
 - 🔧 **MCP Tool Integration**: Tích hợp với Model Context Protocol
 - 🚀 **NestJS Framework**: Xây dựng trên NestJS với TypeScript
+- 🐳 **Docker Support**: Hỗ trợ chạy trong Docker container
 
 ## Cài đặt
+
+### Cách 1: Cài đặt trực tiếp
 
 ```bash
 # Clone repository
@@ -25,6 +28,17 @@ cd weather-mcp-nest
 
 # Cài đặt dependencies
 npm install
+```
+
+### Cách 2: Sử dụng Docker
+
+```bash
+# Clone repository
+git clone <repository-url>
+cd weather-mcp-nest
+
+# Build và chạy với Docker Compose
+docker-compose up --build
 ```
 
 ## Cấu hình
@@ -41,12 +55,27 @@ npm install
 
 ## Chạy ứng dụng
 
+### Development Mode
+
 ```bash
 # Development mode
 npm run start:dev
 
 # Production mode
 npm run start:prod
+```
+
+### Docker Mode
+
+```bash
+# Build Docker image
+docker build -t weather-mcp .
+
+# Chạy container
+docker run -p 3000:3000 --env-file .env weather-mcp
+
+# Hoặc sử dụng Docker Compose
+docker-compose up
 ```
 
 ## Sử dụng MCP Tool
@@ -158,6 +187,41 @@ npm run test:cov
 
 ```bash
 npm run lint
+```
+
+## Docker Commands
+
+### Build và chạy
+
+```bash
+# Build image
+docker build -t weather-mcp .
+
+# Chạy container
+docker run -p 3000:3000 --env-file .env weather-mcp
+
+# Chạy với Docker Compose
+docker-compose up --build
+```
+
+### Quản lý container
+
+```bash
+# Xem logs
+docker-compose logs -f
+
+# Dừng container
+docker-compose down
+
+# Restart container
+docker-compose restart
+```
+
+### Development với Docker
+
+```bash
+# Chạy trong development mode
+docker-compose -f docker-compose.dev.yml up
 ```
 
 ## License
